@@ -27,7 +27,7 @@ export default function Checkout(){
     },1600); };
   const fmtCard=v=>v.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim();
   const fmtExp=v=>{const d=v.replace(/\D/g,'').slice(0,4);return d.length>2?d.slice(0,2)+'/'+d.slice(2):d;};
-  return <main className="page"><h1 className="page-title">Checkout</h1><p className="sub">Calm, secure &amp; mocked — no real money moves.</p>
+  return <main className="page"><p className="section-eyebrow">04 — Almost yours</p><h1 className="page-title">Checkout</h1><p className="sub">Calm, secure &amp; mocked — no real money moves.</p>
   <div className="two-col"><section>
     <div className="panel"><div className="panel-head"><h2>📍 Delivery address</h2><button className="link" onClick={()=>setEditing(!editing)}>{editing?'Save':'Change / Add new'}</button></div>
     {!editing?<p><b>{address.name}</b><br/>{address.line}, {address.city} – {address.pin}<br/>📞 {address.phone}</p>

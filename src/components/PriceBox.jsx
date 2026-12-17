@@ -4,7 +4,7 @@ export default function PriceBox({cta,onCta,ctaDisabled}){
   const {totals:t,coupon,setCouponCode,setScreen,bag}=useStore();
   if(!bag.length) return null;
   return <aside className="pricebox" aria-label="Price breakdown">
-    <h3>Price breakdown</h3>
+    <h3>Price breakdown</h3><p className="pricebox-sub">Taxes included · No hidden charges</p>
     <div><span>Total MRP</span><b>{inr(t.mrpTotal)}</b></div>
     <div className="green"><span>Product discount</span><b>− {inr(t.productDiscount)}</b></div>
     {coupon && <div className="green"><span>Coupon · {coupon.code} <button className="link" onClick={()=>setCouponCode(null)}>Remove</button></span><b>− {inr(t.couponDiscount)}</b></div>}
