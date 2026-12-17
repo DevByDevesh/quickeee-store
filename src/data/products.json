@@ -1,0 +1,228 @@
+[
+  {
+    "brand": "VOID",
+    "category": "Sneakers",
+    "id": "p1",
+    "image": "/images/p1.jpg",
+    "mrp": 5999,
+    "name": "Nebula Runner Sneakers",
+    "price": 3499,
+    "rating": 4.8,
+    "tag": "BESTSELLER",
+    "variants": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "brand": "ORBIT",
+    "category": "Streetwear",
+    "id": "p2",
+    "image": "/images/p2.jpg",
+    "mrp": 3299,
+    "name": "Lunar Street Hoodie",
+    "price": 1899,
+    "rating": 4.7,
+    "tag": "NEW DROP",
+    "variants": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "brand": "PULSE",
+    "category": "Tech",
+    "id": "p3",
+    "image": "/images/p3.jpg",
+    "mrp": 8999,
+    "name": "Echo Wireless Headphones",
+    "price": 4999,
+    "rating": 4.9,
+    "tag": "44% OFF",
+    "variants": [
+      "Black",
+      "Acid",
+      "White"
+    ]
+  },
+  {
+    "brand": "VOID",
+    "category": "Streetwear",
+    "id": "p4",
+    "image": "/images/p4.jpg",
+    "mrp": 3999,
+    "name": "Cargo Orbit Pants",
+    "price": 2199,
+    "rating": 4.6,
+    "tag": "LIMITED",
+    "variants": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ]
+  },
+  {
+    "brand": "ASTRO",
+    "category": "Tech",
+    "id": "p5",
+    "image": "/images/p5.jpg",
+    "mrp": 12499,
+    "name": "Meteor Chrono Watch",
+    "price": 7499,
+    "rating": 4.8,
+    "tag": "PREMIUM",
+    "variants": [
+      "Silver",
+      "Black"
+    ]
+  },
+  {
+    "brand": "ORBIT",
+    "category": "Streetwear",
+    "id": "p6",
+    "image": "/images/p6.jpg",
+    "mrp": 1799,
+    "name": "Solar Graphic Tee",
+    "price": 999,
+    "rating": 4.5,
+    "tag": "2 FOR DEAL",
+    "variants": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "brand": "VOID",
+    "category": "Sneakers",
+    "id": "p7",
+    "image": "/images/p7.jpg",
+    "mrp": 4799,
+    "name": "Gravity Skate Shoes",
+    "price": 2899,
+    "rating": 4.7,
+    "tag": "TRENDING",
+    "variants": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "brand": "PULSE",
+    "category": "Tech",
+    "id": "p8",
+    "image": "/images/p8.jpg",
+    "mrp": 5499,
+    "name": "Nova Smart Speaker",
+    "price": 3299,
+    "rating": 4.6,
+    "tag": "SMART",
+    "variants": [
+      "Charcoal",
+      "Mint"
+    ]
+  },
+  {
+    "brand": "ASTRO",
+    "category": "Gear",
+    "id": "p9",
+    "image": "/images/p9.jpg",
+    "mrp": 2999,
+    "name": "Comet Backpack 25L",
+    "price": 1699,
+    "rating": 4.7,
+    "tag": "TRAVEL",
+    "variants": [
+      "Black",
+      "Olive",
+      "Sand"
+    ]
+  },
+  {
+    "brand": "ORBIT",
+    "category": "Gear",
+    "id": "p10",
+    "image": "/images/p10.jpg",
+    "mrp": 2499,
+    "name": "Eclipse Sunglasses",
+    "price": 1299,
+    "rating": 4.4,
+    "tag": "UV400",
+    "variants": [
+      "Black",
+      "Tortoise"
+    ]
+  },
+  {
+    "brand": "VOID",
+    "category": "Streetwear",
+    "id": "p11",
+    "image": "/images/p11.jpg",
+    "mrp": 4999,
+    "name": "Zero-G Denim Jacket",
+    "price": 2799,
+    "rating": 4.8,
+    "tag": "ICON",
+    "variants": [
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "brand": "PULSE",
+    "category": "Tech",
+    "id": "p12",
+    "image": "/images/p12.jpg",
+    "mrp": 4499,
+    "name": "Orbit True-Wireless Buds",
+    "price": 2499,
+    "rating": 4.6,
+    "tag": "ANC",
+    "variants": [
+      "White",
+      "Black"
+    ]
+  },
+  {
+    "brand": "ASTRO",
+    "category": "Gear",
+    "id": "p13",
+    "image": "/images/p13.jpg",
+    "mrp": 1299,
+    "name": "Stellar Cap",
+    "price": 699,
+    "rating": 4.3,
+    "tag": "ESSENTIAL",
+    "variants": [
+      "Black",
+      "Acid",
+      "White"
+    ]
+  },
+  {
+    "brand": "VOID",
+    "category": "Sneakers",
+    "id": "p14",
+    "image": "/images/p14.jpg",
+    "mrp": 6999,
+    "name": "Phantom High-Tops",
+    "price": 4299,
+    "rating": 4.9,
+    "tag": "RARE",
+    "variants": [
+      "UK 8",
+      "UK 9",
+      "UK 10",
+      "UK 11"
+    ]
+  }
+]
