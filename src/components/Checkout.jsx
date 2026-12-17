@@ -29,12 +29,12 @@ export default function Checkout(){
   const fmtExp=v=>{const d=v.replace(/\D/g,'').slice(0,4);return d.length>2?d.slice(0,2)+'/'+d.slice(2):d;};
   return <main className="page"><p className="section-eyebrow">04 — Almost yours</p><h1 className="page-title">Checkout</h1><p className="sub">Calm, secure &amp; mocked — no real money moves.</p>
   <div className="two-col"><section>
-    <div className="panel"><div className="panel-head"><h2>📍 Delivery address</h2><button className="link" onClick={()=>setEditing(!editing)}>{editing?'Save':'Change / Add new'}</button></div>
+    <div className="panel reveal"><div className="panel-head"><h2>📍 Delivery address</h2><button className="link" onClick={()=>setEditing(!editing)}>{editing?'Save':'Change / Add new'}</button></div>
     {!editing?<p><b>{address.name}</b><br/>{address.line}, {address.city} – {address.pin}<br/>📞 {address.phone}</p>
     :<div className="form-grid">{[['name','Full name'],['line','Address line'],['city','City'],['pin','PIN code'],['phone','Phone']].map(([k,label])=><label key={k}>{label}<input value={address[k]} onChange={e=>setAddress({...address,[k]:e.target.value})}/></label>)}</div>}
     <label className="slot">Delivery slot <select value={slot} onChange={e=>setSlot(e.target.value)}><option>Today · 4 PM – 7 PM</option><option>Tomorrow · 10 AM – 1 PM</option><option>Tomorrow · 4 PM – 7 PM</option></select></label></div>
 
-    <div className="panel"><h2>💳 Payment method</h2>
+    <div className="panel reveal"><h2>💳 Payment method</h2>
     {[['upi','UPI','Instant · Google Pay, PhonePe, Paytm'],['card','Card','Visa, Mastercard, RuPay'],['netbanking','Net Banking','All major banks'],['cod','Cash on Delivery',t.payable<5000?'Pay when it arrives':'Only for orders under ₹5,000']].map(([id,label,sub])=>
       <label key={id} className={`method ${method===id?'selected':''} ${id==='cod'&&t.payable>=5000?'disabled':''}`}>
         <input type="radio" name="pay" checked={method===id} disabled={id==='cod'&&t.payable>=5000} onChange={()=>setMethod(id)}/><span><b>{label}</b><small>{sub}</small></span></label>)}
@@ -55,7 +55,7 @@ export default function Checkout(){
     </div>
   </section>
   <div className="sticky"><PriceBox/>
-    <button className="primary big pay-btn" disabled={!valid||processing} onClick={pay}>{processing?'Processing payment…':`Pay ${inr(t.payable)}`}</button>
+    <button data-magnetic="0.15" className="primary big pay-btn magnetic" disabled={!valid||processing} onClick={pay}>{processing?'Processing payment…':`Pay ${inr(t.payable)}`}</button>
     {!valid&&<p className="hint center">Complete the payment details to enable Pay.</p>}
   </div></div></main>;
 }

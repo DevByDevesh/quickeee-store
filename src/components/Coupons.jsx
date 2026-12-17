@@ -13,7 +13,7 @@ export default function Coupons(){
     if(!c) return setError('This code does not exist. Check the spelling and try again.');
     if(subtotal<c.minOrder) return setError(`Add ${inr(c.minOrder-subtotal)} more to unlock ${c.code}.`);
     setError('');apply(c);};
-  const Card=({c})=> <article className={`coupon ${!c.available?'disabled':''} ${best&&c.code===best.code?'best':''}`}>
+  const Card=({c})=> <article data-tilt="7" className={`coupon reveal ${!c.available?'disabled':''} ${best&&c.code===best.code?'best':''}`}>
     {best&&c.code===best.code&&<span className="best-badge">★ BEST OFFER</span>}
     <div className="coupon-code">{c.code}</div><h3>{c.title}</h3><p>{c.description}</p>
     <p className="coupon-meta">Min. order {inr(c.minOrder)} · Expires {c.expiry}</p>

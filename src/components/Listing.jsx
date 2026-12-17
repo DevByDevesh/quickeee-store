@@ -11,6 +11,12 @@ const TRUST = [
   ['⭐', '4.7 average rating', 'Loved by early shoppers'],
 ];
 
+const Gen = ({ text, base = 0 }) => text.split('').map((c, i) => (
+  <span key={i} className="gen-char" style={{ '--d': `${base + i * 45}ms` }}>{c === ' ' ? '\u00A0' : c}</span>));
+export const Roll = ({ text }) => (
+  <span className="roll" aria-hidden="true">{text.split('').map((c, i) => (
+    <span key={i} className="roll-char" style={{ '--d': `${i * 22}ms` }}><i>{c === ' ' ? '\u00A0' : c}</i><i>{c === ' ' ? '\u00A0' : c}</i></span>))}</span>);
+
 export default function Listing() {
   const { addToBag, wishlist, toggleWish } = useStore();
   const [loading, setLoading] = useState(true);
@@ -39,15 +45,16 @@ export default function Listing() {
   const heroProduct = products[0];
 
   return <main>
-    <section className="hero">
-      <div className="hero-glow" aria-hidden="true" />
-      <div className="hero-copy">
+    <section className="hero" data-hero data-spot>
+      <div className="hero-glow" aria-hidden="true" /><div className="hero-beams" aria-hidden="true" /><div className="hero-spot" aria-hidden="true" />
+      <div className="float-scene" aria-hidden="true"><span className="orb orb-1" data-depth="26"/><span className="orb orb-2" data-depth="-18"/><span className="ring3d" data-depth="14"/><span className="cube3d" data-depth="-24"><i/><i/><i/></span><span className="chip-float cf-1" data-depth="20">48% OFF</span><span className="chip-float cf-2" data-depth="-14">FREE DELIVERY</span><span className="star-float sf-1" data-depth="30">✦</span><span className="star-float sf-2" data-depth="-28">✧</span></div>
+      <div className="hero-copy" data-depth="6">
         <p className="eyebrow"><span className="pulse-dot" /> NEW DROP · SS'26 · UP TO 48% OFF</p>
-        <h1>Gear from<br />another <em>orbit.</em></h1>
+        <h1 aria-label="Gear from another orbit."><Gen text="Gear from" /><br /><Gen text="another " base={420} /><em><Gen text="orbit." base={800} /></em></h1>
         <p className="hero-sub">Sneakers, streetwear &amp; tech — a tightly curated drop with honest prices and free delivery above ₹999.</p>
         <div className="hero-ctas">
-          <button className="hero-cta" onClick={() => gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
-            Shop the drop <span aria-hidden="true">↓</span>
+          <button className="hero-cta magnetic" data-magnetic onClick={() => gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+            <span className="sr-only">Shop the drop</span><Roll text="Shop the drop" /> <span aria-hidden="true">↓</span>
           </button>
           <span className="hero-note">14 pieces · No restock planned</span>
         </div>
@@ -77,16 +84,19 @@ export default function Listing() {
       </div>
     </section>
 
-    <section className="trust" aria-label="Why shop with VOID MART">
+    <section className="trust reveal" aria-label="Why shop with VOID MART">
       {TRUST.map(([icon, title, sub]) => (
-        <div key={title} className="trust-item">
+        <div key={title} className="trust-item" data-tilt="6" data-spot>
           <span className="trust-icon" aria-hidden="true">{icon}</span>
           <span><b>{title}</b><small>{sub}</small></span>
         </div>
       ))}
     </section>
 
-    <div className="section-head" ref={gridRef}>
+    <div className="big-marquee" aria-hidden="true"><div className="big-marquee-track">
+      {[0,1].map(n => <span key={n}>{['VOID MART','NEW DROP','48% OFF','FREE DELIVERY','NO RESTOCK'].map(t => <i key={t}>{t}<b>✦</b></i>)}</span>)}
+    </div></div>
+    <div className="section-head reveal" ref={gridRef}>
       <div>
         <p className="section-eyebrow">01 — The catalogue</p>
         <h2>The <em>Drop</em></h2>
@@ -96,7 +106,7 @@ export default function Listing() {
       </p>
     </div>
 
-    <section className="toolbar" aria-label="Search and filters">
+    <section className="toolbar reveal" aria-label="Search and filters">
       <label className="search">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2.2"/><path d="m20 20-3.5-3.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/></svg>
         <input aria-label="Search products" placeholder="Search sneakers, hoodies, tech…" value={query} onChange={e => setQuery(e.target.value)} />
@@ -120,7 +130,7 @@ export default function Listing() {
       : list.length === 0
         ? <div className="empty"><div className="empty-icon">🛸</div><h2>Nothing in this orbit</h2><p>No products match “{query}”. Try another search or category.</p><button className="primary empty-btn" onClick={() => { setQuery(''); setCat('All'); }}>Clear filters</button></div>
         : <section className="grid">{list.map((p, i) => (
-          <article key={p.id} className="card" style={{ '--i': i }}>
+          <article key={p.id} className="card reveal" data-tilt="9" data-spot style={{ '--i': i }}>
             <div className="card-img">
               <img src={p.image} alt={p.name} loading="lazy" />
               <span className="tag">{p.tag}</span>
@@ -138,7 +148,7 @@ export default function Listing() {
               <p className="brand">{p.brand} <span>· {p.category}</span></p>
               <h3>{p.name}</h3>
               <p className="price"><b>{inr(p.price)}</b> <s>{inr(p.mrp)}</s> <span className="off">{discountPct(p)}% off</span></p>
-              <button className="primary" onClick={() => setSheet(p)}>Add to Bag</button>
+              <button className="primary magnetic" data-magnetic="0.18" onClick={() => setSheet(p)}>Add to Bag</button>
             </div>
           </article>))}</section>}
 

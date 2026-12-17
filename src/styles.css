@@ -500,3 +500,209 @@ footer{
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+
+/* ============================================================
+   3D / MOTION LAYER — aurora, floating scene, tilt, reveals
+   ============================================================ */
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.aurora .a1{width:620px;height:620px;left:-180px;top:-220px;background:radial-gradient(circle,rgba(205,234,78,.75),transparent 65%);animation:aurora-drift 18s ease-in-out infinite alternate}
+.aurora .a2{width:560px;height:560px;right:-160px;top:22%;background:radial-gradient(circle,rgba(255,92,122,.5),transparent 65%);animation:aurora-drift 22s ease-in-out infinite alternate-reverse}
+.aurora .a3{width:520px;height:520px;left:32%;bottom:-280px;background:radial-gradient(circle,rgba(124,92,255,.45),transparent 65%);animation:aurora-drift 26s ease-in-out infinite alternate}
+@keyframes aurora-drift{from{transform:translate(0,0) scale(1)}to{transform:translate(90px,60px) scale(1.18)}}
+.cursor-glow{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;z-index:1;pointer-events:none;mix-blend-mode:multiply;opacity:.5;background:radial-gradient(circle,rgba(205,234,78,.35),rgba(255,92,122,.12) 45%,transparent 68%)}
+@media(pointer:coarse){.cursor-glow{display:none}}
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:80;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--lime),var(--coral),var(--violet),var(--lime));background-size:220% 100%;animation:gradient-flow 3.5s linear infinite}
+@keyframes gradient-flow{to{background-position:220% 0}}
+
+/* page transition: 3D flip-in */
+.screen-enter{animation:screen-3d .65s var(--ease) backwards;transform-origin:50% 0}
+@keyframes screen-3d{from{opacity:0;transform:perspective(1200px) rotateX(4deg) translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+/* scroll reveals */
+.reveal{opacity:0;translate:0 34px;transition:opacity .8s var(--ease),translate .8s var(--ease)}
+.reveal.in{opacity:1;translate:0 0}
+.card.reveal{transition:opacity .8s var(--ease),translate .8s var(--ease),transform .18s ease-out,box-shadow .4s var(--ease)}
+.grid .card.reveal{transition-delay:calc(var(--i,0)*45ms),calc(var(--i,0)*45ms),0s,0s}
+.grid .card.reveal.in{transition-delay:0s}
+
+/* 3D tilt + glare */
+[data-tilt]{transform-style:preserve-3d;will-change:transform;position:relative}
+[data-tilt].tilting{transition:transform .12s ease-out,box-shadow .3s;z-index:3}
+[data-tilt]::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:4;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.38),transparent 55%)}
+[data-tilt].tilting::before{opacity:1}
+.card .card-img,.card .card-body{transform:translateZ(28px)}
+.card .tag,.card .heart,.card .rating-pill{transform:translateZ(46px)}
+.magnetic{transition:transform .25s var(--spring)}
+.magnetic:hover{transition:transform .12s ease-out}
+
+/* hero floating 3D scene */
+.hero{transform-style:preserve-3d}
+.hero h1 em{background:linear-gradient(95deg,var(--coral),#ffb199,var(--lime),var(--coral));background-size:260% 100%;-webkit-background-clip:text;background-clip:text;animation:gradient-flow 5s linear infinite}
+.float-scene{position:absolute;inset:0;z-index:2;pointer-events:none}
+.orb{position:absolute;border-radius:50%;box-shadow:inset -14px -18px 30px rgba(0,0,0,.45),inset 10px 12px 24px rgba(255,255,255,.55),0 30px 50px -18px rgba(0,0,0,.6);animation:floaty 6s ease-in-out infinite}
+.orb-1{width:92px;height:92px;left:44%;top:12%;background:radial-gradient(circle at 32% 28%,#f4ffb8,var(--lime) 45%,#6f9a12)}
+.orb-2{width:52px;height:52px;left:46.5%;bottom:30%;background:radial-gradient(circle at 32% 28%,#ffd3dc,var(--coral) 48%,#a11235);animation-delay:-2.4s}
+.ring3d{position:absolute;width:120px;height:120px;right:6%;bottom:20%;border-radius:50%;border:16px solid transparent;background:linear-gradient(140deg,#c9b8ff,var(--violet) 55%,#3d1fbf) border-box;-webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transform:rotateX(62deg) rotateZ(-18deg);animation:ring-spin 9s ease-in-out infinite;filter:drop-shadow(0 26px 26px rgba(0,0,0,.5))}
+@keyframes ring-spin{50%{transform:rotateX(48deg) rotateZ(14deg) translateY(-16px)}}
+.cube3d{position:absolute;width:46px;height:46px;left:47%;top:40%;transform-style:preserve-3d;animation:cube-spin 11s linear infinite}
+.cube3d i{position:absolute;inset:0;border-radius:10px;border:1.5px solid rgba(205,234,78,.85);background:rgba(205,234,78,.14);backdrop-filter:blur(2px)}
+.cube3d i:nth-child(1){transform:translateZ(27px)}
+.cube3d i:nth-child(2){transform:rotateY(90deg) translateZ(27px)}
+.cube3d i:nth-child(3){transform:rotateX(90deg) translateZ(27px)}
+@keyframes cube-spin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+.chip-float{position:absolute;font-family:var(--font-ui);font-weight:700;font-size:11px;letter-spacing:.14em;padding:9px 15px;border-radius:999px;color:var(--ink);background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(12px);color:#fff;box-shadow:0 20px 36px -14px rgba(0,0,0,.65);animation:floaty 5.2s ease-in-out infinite}
+.cf-1{right:26%;top:9%;background:linear-gradient(120deg,rgba(205,234,78,.9),rgba(168,214,46,.85));color:var(--ink)}
+.cf-2{left:57%;top:63%;animation-delay:-1.8s}
+.star-float{position:absolute;color:var(--lime);text-shadow:0 0 18px rgba(205,234,78,.9);animation:floaty 4.4s ease-in-out infinite}
+.sf-1{left:52%;top:44%;font-size:26px}
+.sf-2{right:12%;top:36%;font-size:19px;color:var(--coral);text-shadow:0 0 18px rgba(255,92,122,.9);animation-delay:-2s}
+@keyframes floaty{50%{margin-top:-15px}}
+.hero-media>img{transform:scale(1.06)}
+.hero-card{animation:floaty 6.5s ease-in-out infinite}
+
+/* animated gradient borders / glow accents */
+.toolbar{border:1.5px solid transparent;background:linear-gradient(rgba(251,249,243,.9),rgba(251,249,243,.9)) padding-box,linear-gradient(115deg,var(--lime),var(--coral),var(--violet),var(--lime)) border-box;background-size:auto,260% 100%;animation:gradient-flow 7s linear infinite}
+.page-title em{background:linear-gradient(95deg,var(--coral),var(--violet),var(--coral));background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradient-flow 5s linear infinite;padding-right:.05em}
+.coupon.best{box-shadow:0 24px 48px -20px rgba(255,92,122,.55)}
+.pricebox{box-shadow:0 34px 70px -22px rgba(12,13,10,.55),0 0 0 1px rgba(205,234,78,.16),0 0 64px -18px rgba(205,234,78,.45)}
+.check{animation:pop .6s var(--spring) both,floaty 3.6s ease-in-out .7s infinite}
+.empty-icon{display:inline-block;animation:floaty 3s ease-in-out infinite}
+footer{background:linear-gradient(90deg,rgba(12,13,10,.94),rgba(30,32,24,.94),rgba(12,13,10,.94));background-size:220% 100%;animation:gradient-flow 9s linear infinite}
+
+@media(max-width:900px){
+  .orb-1{left:auto;right:8%;top:6%;width:64px;height:64px}
+  .cf-2{display:none}
+  .cube3d{left:auto;right:16%;bottom:auto;top:34%}
+  .ring3d{width:84px;height:84px;bottom:auto;top:52%}
+}
+@media(max-width:560px){
+  .orb-2,.sf-1,.ring3d,.cube3d,.sf-2{display:none}
+  .orb-1{width:52px;height:52px;top:15%}
+  .cf-1{right:5%;top:5%}
+  .cursor-glow{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;translate:none}
+  .aurora i,.orb,.chip-float,.star-float,.cube3d,.ring3d{animation:none!important}
+}
+
+/* ============================================================
+   FX v3 — original implementations inspired by patterns from
+   Aceternity UI / Skiper UI / Animaster Lib (spotlight, moving
+   border, glare 3D card, text-generate, text-roll, beams,
+   lamp, focus cards, hover-border-gradient, infinite marquee)
+   ============================================================ */
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* --- text generate (hero headline chars blur-rise in) --- */
+.gen-char{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(26px) rotateX(70deg);
+  animation:gen-in .8s var(--ease) forwards;animation-delay:var(--d,0ms)}
+@keyframes gen-in{to{opacity:1;filter:blur(0);transform:none}}
+.hero h1 em .gen-char{background:linear-gradient(95deg,var(--coral),#ffb199,var(--lime));
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:gen-in .8s var(--ease) forwards,grad-flow 5s linear infinite;animation-delay:var(--d,0ms),1.4s}
+@keyframes grad-flow{to{background-position:220% 0}}
+
+/* --- text roll (nav + CTA chars roll on hover) --- */
+.roll{display:inline-flex;overflow:hidden;vertical-align:bottom}
+.roll-char{display:inline-flex;flex-direction:column;height:1.25em;line-height:1.25em;overflow:hidden}
+.roll-char i{font-style:normal;display:block;transition:transform .45s var(--ease);transition-delay:var(--d,0ms)}
+button:hover .roll-char i,a:hover .roll-char i{transform:translateY(-1.25em)}
+
+/* --- hero: grid pattern + beams + cursor spotlight --- */
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:52px 52px;
+  -webkit-mask-image:radial-gradient(75% 90% at 30% 40%,#000 30%,transparent 78%);
+          mask-image:radial-gradient(75% 90% at 30% 40%,#000 30%,transparent 78%)}
+.hero-beams{position:absolute;inset:-40% -10%;z-index:0;pointer-events:none;opacity:.55;
+  background:repeating-linear-gradient(115deg,transparent 0 90px,rgba(205,234,78,.07) 90px 92px,transparent 92px 190px,rgba(124,92,255,.09) 190px 193px,transparent 193px 300px);
+  animation:beams-drift 14s linear infinite}
+@keyframes beams-drift{to{transform:translateX(300px)}}
+.hero-spot{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s;
+  background:radial-gradient(560px circle at var(--sx,30%) var(--sy,40%),rgba(205,234,78,.16),rgba(255,92,122,.07) 42%,transparent 68%)}
+.hero:hover .hero-spot{opacity:1}
+
+/* --- moving border (rotating conic beam around edge) --- */
+.hero-cta,.pay-btn{position:relative;isolation:isolate}
+.hero-cta::before,.pay-btn::before{content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:-1;
+  background:conic-gradient(from var(--ang),transparent 0 68%,var(--coral) 82%,#fff 90%,var(--lime) 100%);
+  animation:ang-spin 2.6s linear infinite}
+@keyframes ang-spin{to{--ang:360deg}}
+.coupon.best{position:relative}
+.coupon.best::before{/* keep notch, add glow ring via shadow instead */box-shadow:0 0 0 1.5px var(--coral),0 18px 44px -16px rgba(255,92,122,.55)}
+.pricebox{box-shadow:0 0 0 1px rgba(205,234,78,.25),0 30px 64px -22px rgba(12,13,10,.65),0 0 54px -18px rgba(205,234,78,.45)}
+
+/* --- spotlight + holographic glare cards --- */
+.card{position:relative}
+.card::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--sx,50%) var(--sy,50%),rgba(205,234,78,.20),transparent 55%),
+    linear-gradient(115deg,transparent 32%,rgba(124,92,255,.14) 46%,rgba(255,92,122,.14) 54%,transparent 68%);
+  background-size:100% 100%,260% 100%;background-position:0 0,var(--sx,50%) 0;mix-blend-mode:soft-light}
+.card:hover::before{opacity:1}
+.trust-item{position:relative;overflow:hidden}
+.trust-item::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(260px circle at var(--sx,50%) var(--sy,50%),rgba(205,234,78,.28),transparent 60%)}
+.trust-item:hover::after{opacity:1}
+.trust-item:hover .trust-icon{animation:wobble .6s var(--spring)}
+@keyframes wobble{25%{transform:rotate(-8deg) scale(1.1)}55%{transform:rotate(7deg)}80%{transform:rotate(-3deg)}}
+
+/* --- focus cards: siblings dim while one is hovered --- */
+@media(hover:hover) and (pointer:fine){
+  .grid:hover .card:not(:hover){opacity:.55;filter:saturate(.55);transform:scale(.985)}
+  .coupon-grid:hover .coupon:not(:hover):not(.disabled){opacity:.65;filter:saturate(.6)}
+}
+
+/* --- hover border gradient (chips, variants, methods) --- */
+.chip,.variants button,.method{position:relative}
+.chip:not(.active):hover,.variants button:hover,.method:hover{
+  border-color:transparent;
+  background:linear-gradient(#fff,#fff) padding-box,
+    linear-gradient(120deg,var(--lime),var(--coral),var(--violet),var(--lime)) border-box;
+  background-size:100% 100%,300% 100%;animation:border-flow 2.2s linear infinite}
+@keyframes border-flow{to{background-position:0 0,300% 0}}
+
+/* --- big outline infinite marquee band --- */
+.big-marquee{overflow:hidden;margin:44px calc(clamp(16px,4vw,46px)*-1) -6px;padding:10px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.big-marquee-track{display:flex;width:max-content;animation:marquee-rev 30s linear infinite}
+.big-marquee:hover .big-marquee-track{animation-play-state:paused}
+.big-marquee-track>span{display:flex;flex-shrink:0}
+.big-marquee i{font-style:normal;font-family:var(--font-ui);font-weight:700;font-size:clamp(34px,5vw,58px);
+  letter-spacing:.01em;white-space:nowrap;padding:0 14px;color:transparent;
+  -webkit-text-stroke:1.5px rgba(23,24,18,.4)}
+.big-marquee i:nth-child(even){color:var(--ink);-webkit-text-stroke:0}
+.big-marquee b{color:var(--coral);-webkit-text-stroke:0;font-size:.55em;vertical-align:.5em;padding-left:22px}
+@keyframes marquee-rev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+/* --- lamp glow above catalogue head --- */
+.section-head{position:relative}
+.section-head::before{content:"";position:absolute;left:6%;top:-34px;width:340px;height:90px;pointer-events:none;
+  background:radial-gradient(50% 100% at 50% 0,rgba(205,234,78,.5),transparent 70%);filter:blur(6px)}
+.section-head::after{content:"";position:absolute;left:6%;top:-34px;width:340px;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--lime-2),transparent)}
+
+/* --- animated link underline + aurora boost --- */
+.link{background-image:linear-gradient(currentColor,currentColor);background-size:0% 2px;
+  background-repeat:no-repeat;background-position:0 100%;text-decoration:none;transition:background-size .35s var(--ease),color .2s}
+.link:hover{background-size:100% 2px}
+.aurora i{filter:blur(70px) saturate(1.5)}
+
+@media (prefers-reduced-motion:reduce){
+  .gen-char{opacity:1;filter:none;transform:none;animation:none}
+  .hero-beams,.big-marquee-track,.hero-cta::before,.pay-btn::before{animation:none}
+  .roll-char i{transition:none}
+}
+/* fx v3 fixes */
+.hero h1 em{white-space:nowrap}
+.hero h1 em .gen-char{background:none;color:#ff8fa3;-webkit-text-fill-color:#ff8fa3;
+  text-shadow:0 0 34px rgba(255,92,122,.45);animation:gen-in .8s var(--ease) forwards;animation-delay:var(--d,0ms)}
+.hero h1 em .gen-char:last-child{color:var(--lime);-webkit-text-fill-color:var(--lime);text-shadow:0 0 34px rgba(205,234,78,.5)}
+.hero-cta::before,.pay-btn::before{inset:0;padding:2px;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;z-index:1;pointer-events:none}
