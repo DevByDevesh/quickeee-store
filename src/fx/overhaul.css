@@ -277,3 +277,29 @@ main{max-width:1440px}
   .hero-note{display:none}
   .hero-stage{min-height:420px}
 }
+
+/* ===== PERF PASS: same crazy look, far less paint ===== */
+/* Native scroll everywhere; showcase chains to page at edges */
+html{scroll-behavior:auto}
+.hscroll{overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.show-card{scroll-snap-align:start}
+/* Big soft blobs: radial gradients are already soft — drop costly blur filters */
+.aurora i{filter:none;opacity:.4}
+.mesh-blob{filter:none;opacity:.55}
+/* Cursor glow: smaller, no blend mode repaint over whole page */
+.cursor-glow{width:340px;height:340px;mix-blend-mode:normal;opacity:.35;will-change:transform}
+/* Per-card backdrop blurs (14 cards x 3) -> plain translucent fills */
+.rating-pill,.heart,.quick-add{backdrop-filter:none;-webkit-backdrop-filter:none}
+.heart{background:rgba(255,255,255,.92)}
+/* Tilt follows pointer 1:1 — no transition fighting the inline transform */
+[data-tilt].tilting{transition:box-shadow .3s var(--ease);will-change:transform}
+.card.reveal.tilting{transition:box-shadow .3s var(--ease)}
+/* Cheaper shadows while scrolling-heavy grids paint */
+.card{box-shadow:0 14px 30px -18px rgba(0,0,0,.55)}
+/* Off-screen sections skip rendering work until near viewport */
+.showcase,.plx-band{content-visibility:auto;contain-intrinsic-size:auto 640px}
+/* Pause decorative animation when its section is off-screen */
+.fx-paused,.fx-paused *{animation-play-state:paused!important}
+.ring-a{filter:none}
+.flip-label{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(7,6,14,.86)}
+.hl-3 em{filter:none}
