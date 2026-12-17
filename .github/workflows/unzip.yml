@@ -12,4 +12,4 @@ jobs:
           src=/tmp/x; if [ ! -f /tmp/x/package.json ]; then inner=$(find /tmp/x -maxdepth 3 -name package.json -not -path '*/node_modules/*' | head -n1); if [ -n "$inner" ]; then src=$(dirname "$inner"); fi; fi
           cp -a "$src"/. .
           rm -rf quickeee-store.zip node_modules dist .github/workflows/unzip.yml
-          git config user.name bot; git config user.email bot@example.com; git add -A; git commit -m 'Extract Quickeee React source' || true; git push
+          git config user.name bot; git config user.email bot@example.com; git add -A; git commit -m 'Extract Quickeee React source' || true; git push origin HEAD:main
