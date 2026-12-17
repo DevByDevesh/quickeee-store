@@ -28,6 +28,11 @@ export default function Listing() {
 
   useEffect(() => { const id = setTimeout(() => setLoading(false), 700); return () => clearTimeout(id); }, []);
   useEffect(() => {
+    const onSearch = e => setQuery(e.detail || '');
+    window.addEventListener('void-search', onSearch);
+    return () => window.removeEventListener('void-search', onSearch);
+  }, []);
+  useEffect(() => {
     const onKey = e => e.key === 'Escape' && setSheet(null);
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -44,17 +49,24 @@ export default function Listing() {
 
   const heroProduct = products[0];
 
-  return <main>
-    <section className="hero" data-hero data-spot>
-      <div className="hero-glow" aria-hidden="true" /><div className="hero-beams" aria-hidden="true" /><div className="hero-spot" aria-hidden="true" />
-      <div className="float-scene" aria-hidden="true"><span className="orb orb-1" data-depth="26"/><span className="orb orb-2" data-depth="-18"/><span className="ring3d" data-depth="14"/><span className="cube3d" data-depth="-24"><i/><i/><i/></span><span className="chip-float cf-1" data-depth="20">48% OFF</span><span className="chip-float cf-2" data-depth="-14">FREE DELIVERY</span><span className="star-float sf-1" data-depth="30">✦</span><span className="star-float sf-2" data-depth="-28">✧</span></div>
-      <div className="hero-copy" data-depth="6">
+  const showcase = [products[0], products[2], products[4], products[13], products[1], products[11]];
+  return <main className="listing-main">
+    <section className="hero hero-v4" data-hero data-spot>
+      <canvas className="particle-canvas" data-particles aria-hidden="true" />
+      <div className="mesh-blob mb-1" aria-hidden="true" /><div className="mesh-blob mb-2" aria-hidden="true" /><div className="mesh-blob mb-3" aria-hidden="true" />
+      <div className="hero-giant" aria-hidden="true"><span>VOID✦MART✦VOID✦MART✦</span></div>
+      <div className="hero-giant hg-2" aria-hidden="true"><span>NEW DROP — SS'26 — NEW DROP —</span></div>
+      <div className="hero-copy" data-depth="5">
         <p className="eyebrow"><span className="pulse-dot" /> NEW DROP · SS'26 · UP TO 48% OFF</p>
-        <h1 aria-label="Gear from another orbit."><Gen text="Gear from" /><br /><Gen text="another " base={420} /><em><Gen text="orbit." base={800} /></em></h1>
+        <h1 aria-label="Gear from another orbit.">
+          <span className="h-line hl-1"><Gen text="GEAR" /></span>
+          <span className="h-line hl-2">FROM ANOTHER</span>
+          <span className="h-line hl-3"><em>orbit.</em><b className="h-arrow" aria-hidden="true">↗</b></span>
+        </h1>
         <p className="hero-sub">Sneakers, streetwear &amp; tech — a tightly curated drop with honest prices and free delivery above ₹999.</p>
         <div className="hero-ctas">
           <button className="hero-cta magnetic" data-magnetic onClick={() => gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
-            <span className="sr-only">Shop the drop</span><Roll text="Shop the drop" /> <span aria-hidden="true">↓</span>
+            <span className="sr-only">Shop the drop</span><Roll text="SHOP THE DROP" /> <span aria-hidden="true">↓</span>
           </button>
           <span className="hero-note">14 pieces · No restock planned</span>
         </div>
@@ -64,24 +76,37 @@ export default function Listing() {
           <span><b>₹999+</b>free delivery</span>
         </div>
       </div>
-      <div className="hero-media">
-        <img src="/images/hero.jpg" alt="VOID MART store collection" />
-        <div className="hero-orbit" aria-hidden="true">
-          <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
-            <text><textPath href="#circ">VOID MART ✦ NEW DROP ✦ VOID MART ✦ NEW DROP ✦</textPath></text></svg>
-          <b>✦</b>
+      <div className="hero-stage" data-depth="-8">
+        <div className="stage-rings" aria-hidden="true"><i className="ring-a"/><i className="ring-b"/><i className="ring-c"/></div>
+        <div className="flip-scene" data-tilt="14">
+          <button className="flip-card" onClick={() => setSheet(heroProduct)} aria-label={`Quick add ${heroProduct.name}, ${inr(heroProduct.price)}`}>
+            <span className="flip-face flip-front">
+              <img src={heroProduct.image} alt={heroProduct.name} />
+              <span className="flip-label"><small>{heroProduct.brand} · {heroProduct.tag}</small><b>{heroProduct.name}</b><i>{inr(heroProduct.price)} <s>{inr(heroProduct.mrp)}</s></i></span>
+              <span className="flip-plus" aria-hidden="true">+</span>
+            </span>
+            <span className="flip-face flip-back" aria-hidden="true">
+              <img src={products[2].image} alt="" />
+              <span className="flip-label"><small>PULSE · 44% OFF</small><b>Echo Wireless Headphones</b><i>{inr(products[2].price)} <s>{inr(products[2].mrp)}</s></i></span>
+            </span>
+          </button>
         </div>
-        <button className="hero-card" onClick={() => setSheet(heroProduct)}
-          aria-label={`Quick add ${heroProduct.name}, ${inr(heroProduct.price)}`}>
-          <img src={heroProduct.image} alt="" />
-          <span className="hero-card-info">
-            <small>{heroProduct.brand} · {heroProduct.tag}</small>
-            <b>{heroProduct.name}</b>
-            <span className="hero-card-price">{inr(heroProduct.price)} <s>{inr(heroProduct.mrp)}</s></span>
-          </span>
-          <span className="hero-card-add" aria-hidden="true">+</span>
+        <span className="price-sticker" aria-hidden="true">48%<small>OFF</small></span>
+        <span className="orbit-badge" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><defs><path id="circ2" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
+            <text><textPath href="#circ2">VOID MART ✦ NEW DROP ✦ VOID MART ✦ NEW DROP ✦</textPath></text></svg><b>✦</b>
+        </span>
+        <button className="mini-float mf-1" data-depth="22" onClick={() => setSheet(products[4])} aria-label={`Quick add ${products[4].name}`}>
+          <img src={products[4].image} alt="" /><span><b>{products[4].name}</b><small>{inr(products[4].price)}</small></span>
         </button>
+        <button className="mini-float mf-2" data-depth="-20" onClick={() => setSheet(products[13])} aria-label={`Quick add ${products[13].name}`}>
+          <img src={products[13].image} alt="" /><span><b>{products[13].name}</b><small>{inr(products[13].price)}</small></span>
+        </button>
+        <span className="stage-shadow" aria-hidden="true" />
       </div>
+      <div className="hero-ticker" aria-hidden="true"><div className="hero-ticker-track">
+        {[0,1].map(n => <span key={n}>{['SCROLL FOR THE DROP','FREE DELIVERY ₹999+','COD AVAILABLE','7-DAY RETURNS','NO RESTOCK'].map(t => <i key={t}>{t}<b>✦</b></i>)}</span>)}
+      </div></div>
     </section>
 
     <section className="trust reveal" aria-label="Why shop with VOID MART">
@@ -96,6 +121,24 @@ export default function Listing() {
     <div className="big-marquee" aria-hidden="true"><div className="big-marquee-track">
       {[0,1].map(n => <span key={n}>{['VOID MART','NEW DROP','48% OFF','FREE DELIVERY','NO RESTOCK'].map(t => <i key={t}>{t}<b>✦</b></i>)}</span>)}
     </div></div>
+    <section className="showcase reveal" aria-label="Featured showcase">
+      <div className="showcase-head"><h2>Drag the <em>orbit</em> →</h2><p>Featured pieces · swipe / drag sideways</p></div>
+      <div className="hscroll" data-hscroll>
+        {showcase.map((p, i) => (
+          <button key={p.id} className="show-card" style={{ '--i': i }} onClick={() => setSheet(p)} aria-label={`Quick add ${p.name}, ${inr(p.price)}`}>
+            <img src={p.image} alt={p.name} loading="lazy" draggable="false" />
+            <span className="show-num" aria-hidden="true">0{i + 1}</span>
+            <span className="show-info"><small>{p.brand} · {p.tag}</small><b>{p.name}</b><i>{inr(p.price)} <s>{inr(p.mrp)}</s> · {discountPct(p)}% off</i></span>
+          </button>))}
+      </div>
+    </section>
+
+    <section className="plx-band" aria-hidden="true">
+      <img src="/images/hero.jpg" alt="" data-plx="0.16" />
+      <div className="plx-word" data-plx="-0.10"><span>VOID MART</span><span className="plx-outline">VOID MART</span></div>
+      <p className="plx-cap">Curated gear · Honest prices · Ships across India</p>
+    </section>
+
     <div className="section-head reveal" ref={gridRef}>
       <div>
         <p className="section-eyebrow">01 — The catalogue</p>
